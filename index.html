@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CampusCart - a modern college shopping website demo.">
+  <title>CampusCart | College Shopping</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">C</span> CampusCart</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#products">Shop</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="actions">
+      <button class="icon-btn" id="themeBtn" title="Toggle theme">☾</button>
+      <button class="cart-btn" id="cartBtn">🛒 <span>Cart</span> <b id="cartCount">0</b></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="pill">🎓 Made for college life</div>
+        <h1>Everything you need.<br><span>Right on campus.</span></h1>
+        <p>Shop stationery, gadgets, books and everyday college essentials in one simple place.</p>
+        <div class="hero-actions">
+          <a href="#products" class="btn primary">Start Shopping →</a>
+          <button class="btn ghost" id="dealBtn">View Today's Deal</button>
+        </div>
+        <div class="trust">
+          <span>✓ Student-friendly prices</span>
+          <span>✓ Quick campus delivery</span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="floating-card card-one">📚<strong>Books</strong><small>Study smarter</small></div>
+        <div class="floating-card card-two">🎧<strong>Gadgets</strong><small>Tech essentials</small></div>
+        <div class="bag">🛍️</div>
+        <div class="circle c1"></div><div class="circle c2"></div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div><strong>50+</strong><span>Products</span></div>
+      <div><strong>4</strong><span>Categories</span></div>
+      <div><strong>100%</strong><span>Student-focused</span></div>
+      <div><strong>24/7</strong><span>Easy ordering</span></div>
+    </section>
+
+    <section class="shop" id="products">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">EXPLORE STORE</p>
+          <h2>Popular on Campus</h2>
+        </div>
+        <div class="search-wrap">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="Search products...">
+        </div>
+      </div>
+
+      <div class="categories" id="categories">
+        <button class="category active" data-category="All">All</button>
+        <button class="category" data-category="Stationery">✏️ Stationery</button>
+        <button class="category" data-category="Books">📚 Books</button>
+        <button class="category" data-category="Gadgets">💻 Gadgets</button>
+        <button class="category" data-category="Lifestyle">🎒 Lifestyle</button>
+      </div>
+
+      <div class="products" id="productGrid"></div>
+      <div class="empty" id="emptyState" hidden>
+        <div>🔎</div>
+        <h3>No products found</h3>
+        <p>Try another search or category.</p>
+      </div>
+    </section>
+
+    <section class="deal-banner" id="deal">
+      <div>
+        <p class="eyebrow">TODAY'S CAMPUS DEAL</p>
+        <h2>Get 15% off your first order</h2>
+        <p>Use code <strong>CAMPUS15</strong> at checkout.</p>
+      </div>
+      <div class="deal-code">CAMPUS15</div>
+    </section>
+
+    <section class="features" id="about">
+      <div class="section-head simple">
+        <div>
+          <p class="eyebrow">WHY CAMPUSCART?</p>
+          <h2>Built around student life.</h2>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <article><div class="feature-icon">⚡</div><h3>Fast & Simple</h3><p>Find what you need without complicated shopping steps.</p></article>
+        <article><div class="feature-icon">💸</div><h3>Student Prices</h3><p>Products are presented with college-friendly pricing in mind.</p></article>
+        <article><div class="feature-icon">📍</div><h3>Campus First</h3><p>A shopping concept designed around everyday college needs.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div><div class="brand">CampusCart</div><p>Shop smart. Study better. 🎓</p></div>
+    <p>© 2026 CampusCart • Student project</p>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header"><h2>Your Cart</h2><button id="closeCart">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-bottom">
+      <div class="subtotal"><span>Subtotal</span><strong id="subtotal">₹0</strong></div>
+      <p class="shipping" id="shippingText">Add products to start your order.</p>
+      <button class="checkout" id="checkoutBtn">Checkout</button>
+    </div>
+  </aside>
+
+  <div class="modal" id="checkoutModal" aria-hidden="true">
+    <div class="modal-box">
+      <button class="modal-close" id="closeModal">×</button>
+      <div class="success-icon">✓</div>
+      <h2>Order Ready!</h2>
+      <p>This demo does not process real payments. Your cart has been prepared successfully.</p>
+      <div class="order-total">Total: <strong id="modalTotal">₹0</strong></div>
+      <button class="btn primary full" id="continueBtn">Continue Shopping</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
